@@ -616,6 +616,148 @@
           }
         }
       }
+    },
+    "/v1/households/savings": {
+      "get": {
+        "tags": [
+          "Asset Info"
+        ],
+        "summary": "Get Households Savings",
+        "description": "Get, per household and per day, the savings NOX steering brings the household.\n\n\n `end_user_savings` is the estimated saving on the energy bill of the household: better\n efficiency of the heat pump, more self-consumption of solar production and, on a dynamic tariff,\n cheaper hours. Because the tariff of the household is not known to NOX, it is computed on\n generic tariffs of the country (fixed or dynamic, as set in the household's app).\n\n\n Positive values are money saved. A day whose input data is too incomplete returns `null`.\n\n\n Days are local days (Europe/Brussels). A day is available after 13:00 Brussels time the next\n day.",
+        "operationId": "get_households_savings_v1_households_savings_get",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day (inclusive) to return, in YYYY-MM-DD format.",
+              "title": "Start Date"
+            },
+            "description": "First day (inclusive) to return, in YYYY-MM-DD format."
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day (inclusive) to return, in YYYY-MM-DD format.",
+              "title": "End Date"
+            },
+            "description": "Last day (inclusive) to return, in YYYY-MM-DD format."
+          },
+          {
+            "name": "user_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "\nID of the user to filter on: your own ID of the user or the NOX `user_id`. If not provided, all\nusers are returned.\n",
+              "title": "User Id"
+            },
+            "description": "\nID of the user to filter on: your own ID of the user or the NOX `user_id`. If not provided, all\nusers are returned.\n"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "\nThe maximum number of items to return per page of results.\n\nThis should be used together with the `next_token` parameter, or the `offset` parameter where the\nendpoint offers it, to paginate through results.\n\nRead the pagination parameter documentation for more details.\n",
+              "default": 1000,
+              "title": "Limit"
+            },
+            "description": "\nThe maximum number of items to return per page of results.\n\nThis should be used together with the `next_token` parameter, or the `offset` parameter where the\nendpoint offers it, to paginate through results.\n\nRead the pagination parameter documentation for more details.\n"
+          },
+          {
+            "name": "next_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "\nThe `next_token` is a token used to retrieve the next page of results when there are more results\nthan can fit in a single page(=API response).\n\nBy default, the API will return a `next_token` of the first page if no token was given as a parameter.\n\nIf the token is `null` you have reached the end of the results.\n\nThis should be used together with the `limit` parameter to paginate through results.\n\n\n\nTo get all results of your call, you can keep calling the same API call with the previously returned `next_token` until it returns `null`.\n\nPass the `next_token` back unchanged. A token that was altered or not issued by the API returns `400`.\n",
+              "title": "Next Token"
+            },
+            "description": "\nThe `next_token` is a token used to retrieve the next page of results when there are more results\nthan can fit in a single page(=API response).\n\nBy default, the API will return a `next_token` of the first page if no token was given as a parameter.\n\nIf the token is `null` you have reached the end of the results.\n\nThis should be used together with the `limit` parameter to paginate through results.\n\n\n\nTo get all results of your call, you can keep calling the same API call with the previously returned `next_token` until it returns `null`.\n\nPass the `next_token` back unchanged. A token that was altered or not issued by the API returns `400`.\n"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "\nThe number of items to skip before the first item of the page. Defaults to `0`.\n\nUse it together with the `limit` parameter to fetch a specific page, for example `limit=100&offset=200`\nreturns items 201 to 300.\n\nUse either `offset` or `next_token`, not both. Sending both returns `400`.\n",
+              "title": "Offset"
+            },
+            "description": "\nThe number of items to skip before the first item of the page. Defaults to `0`.\n\nUse it together with the `limit` parameter to fetch a specific page, for example `limit=100&offset=200`\nreturns items 201 to 300.\n\nUse either `offset` or `next_token`, not both. Sending both returns `400`.\n"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HouseholdSavingsResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "date": "2026-11-26",
+                      "user_id": "3f6c1d2e-8a4b-4c7d-9e0f-1a2b3c4d5e6f",
+                      "end_user_savings": "1.20"
+                    }
+                  ],
+                  "meta": {
+                    "energy_supplier": "Energy Supplier A",
+                    "unit": "EUR",
+                    "granularity": "daily",
+                    "output_timezone": "Europe/Brussels"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -3851,6 +3993,146 @@
         },
         "type": "object",
         "title": "HouseholdOwner"
+      },
+      "HouseholdSavingsData": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date",
+            "description": "Local day (Europe/Brussels), YYYY-MM-DD."
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id",
+            "description": "NOX user id of the household."
+          },
+          "end_user_savings": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End User Savings",
+            "description": "Estimated saving on the energy bill of the household."
+          }
+        },
+        "type": "object",
+        "title": "HouseholdSavingsData"
+      },
+      "HouseholdSavingsMeta": {
+        "properties": {
+          "energy_supplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy Supplier",
+            "description": "Energy supplier name."
+          },
+          "next_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Token",
+            "description": "Token for the next page, or null on the last page."
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit",
+            "description": "Unit of the values, EUR."
+          },
+          "granularity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Granularity",
+            "description": "Granularity of the data."
+          },
+          "output_timezone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Timezone",
+            "description": "Timezone of the days."
+          }
+        },
+        "type": "object",
+        "title": "HouseholdSavingsMeta"
+      },
+      "HouseholdSavingsResponse": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/HouseholdSavingsData"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data",
+            "description": "List of household days, oldest first."
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HouseholdSavingsMeta"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Response metadata"
+          }
+        },
+        "type": "object",
+        "title": "HouseholdSavingsResponse"
       },
       "HouseholdTelemetryCurrent": {
         "properties": {
