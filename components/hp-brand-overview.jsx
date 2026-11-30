@@ -297,9 +297,59 @@ export const SupportedBrandOverviewTable = () => {
       ],
       "Daikin": [
         {
-          "model": "Altherma",
+          "model": "Altherma 3 R (E-series)",
           "status": "Supported",
           "hpType": "Air to Water"
+        },
+        {
+          "model": "Altherma 3 M",
+          "status": "Supported",
+          "hpType": "Air to Water"
+        },
+        {
+          "model": "Altherma 3 R (D-series)",
+          "status": "Unsupported",
+          "hpType": "Air to Water"
+        },
+        {
+          "model": "Altherma 3 H",
+          "status": "Unsupported",
+          "hpType": "Air to Water"
+        },
+        {
+          "model": "Altherma 3 H HT",
+          "status": "Unsupported",
+          "hpType": "Air to Water"
+        },
+        {
+          "model": "Altherma R",
+          "status": "Unsupported",
+          "hpType": "Air to Water"
+        },
+        {
+          "model": "Altherma M",
+          "status": "Unsupported",
+          "hpType": "Air to Water"
+        },
+        {
+          "model": "Altherma R Hybrid",
+          "status": "Unsupported",
+          "hpType": "Hybrid"
+        },
+        {
+          "model": "Altherma H Hybrid",
+          "status": "Unsupported",
+          "hpType": "Hybrid"
+        },
+        {
+          "model": "Altherma GEO",
+          "status": "Unsupported",
+          "hpType": "Water to Water"
+        },
+        {
+          "model": "Altherma 3 GEO",
+          "status": "Unsupported",
+          "hpType": "Water to Water"
         },
         {
           "model": "dx23",
