@@ -2730,7 +2730,7 @@
           "Asset Info"
         ],
         "summary": "Get Households Savings",
-        "description": "Get, per household and per day, the savings NOX steering brings the household.\n\n\n `end_user_savings` is the estimated saving on the energy bill of the household: better\n efficiency of the heat pump, more self-consumption of solar production and, on a dynamic tariff,\n cheaper hours. Because the tariff of the household is not known to NOX, it is computed on\n generic tariffs of the country (fixed or dynamic, as set in the household's app).\n\n\n Positive values are money saved. A day whose input data is too incomplete returns `null`.\n\n\n Days are local days (Europe/Brussels). A day is available after 13:00 Brussels time the next\n day.",
+        "description": "Get, per household and per day, the savings NOX steering brings the household.\n\n\n `end_user_savings` is the estimated saving on the energy bill of the household: better\n efficiency of the heat pump, more self-consumption of solar production and, on a dynamic tariff,\n cheaper hours. Because the tariff of the household is not known to NOX, it is computed on\n generic tariffs of the country (fixed or dynamic, as set in the household's app).\n\n\n Positive values are money saved. A day whose input data is too incomplete returns `null`.\n\n\n Days are local days (Europe/Brussels). A day is available from 13:05 Brussels time the next\n day.",
         "operationId": "get_households_savings_v1_households_savings_get",
         "parameters": [
           {
