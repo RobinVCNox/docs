@@ -1,0 +1,75 @@
+---
+title: 'Managing connections'
+description: "List a user's connections, follow their status, disconnect them, and describe the user's household."
+---
+
+Connections made through the [link flow](/guides/link-flow) and [direct connect](/guides/direct-connect) are managed with the same endpoints. Every call identifies the user by your own `user_id`.
+
+## List a user's connections
+
+[`GET /v2/connections`](/api-docs/connections/connections/list-a-users-connections) returns through which providers NOX Energy reaches the user's assets, and which assets each connection gives access to. Pass `provider` to only get the connection to one provider.
+
+```bash
+curl --request GET \
+  --url 'https://api.nox.energy/v2/connections?user_id=your_user_id_123' \
+  --header 'x-api-key: api_key_123'
+```
+
+```json
+{
+  "connections": [
+    {
+      "connection_id": "conn_123",
+      "user_id": "your_user_id_123",
+      "provider": "daikin",
+      "credential_type": "oauth",
+      "assets": [
+        {
+          "asset_id": "asset_456",
+          "asset_type": "hp",
+          "external_id": "daikin_device_789",
+          "asset_group": { "asset_group_id": "group_1", "external_id": "daikin_site_1" }
+        }
+      ],
+      "status": "connected",
+      "status_reason": null,
+      "connected_at": "2026-12-14T09:30:00Z"
+    }
+  ]
+}
+```
+
+A user without connections gets an empty list.
+
+## Connection status
+
+| `status` | Meaning | What to do |
+|---|---|---|
+| `pending` | The provider is still activating the account, which can take up to a day. No assets yet. | Show a pending state to the user. |
+| `connected` | In use. | Nothing. |
+| `failed` | Activation never completed. `status_reason` says why. | Have the user connect again through the [link flow](/guides/link-flow). |
+| `needs_reauth` | The credentials stopped working. `status_reason` says why. | Have the user connect again through the [link flow](/guides/link-flow). |
+
+## Disconnect a user
+
+- [`DELETE /v2/connections/{provider}`](/api-docs/connections/connections/disconnect-a-user-from-a-provider) disconnects the user from one provider.
+- [`DELETE /v2/connections`](/api-docs/connections/connections/disconnect-a-user-from-every-provider) disconnects the user from every provider.
+
+Both take the `user_id` query parameter and answer `404` when there is nothing to disconnect.
+
+```bash
+curl --request DELETE \
+  --url 'https://api.nox.energy/v2/connections/daikin?user_id=your_user_id_123' \
+  --header 'x-api-key: api_key_123'
+```
+
+## Household (beta)
+
+<Note>
+The household endpoints are in beta and may still change.
+</Note>
+
+A user's connections belong to one household: the home their assets are in. It exists once the user has connected something, so a user without connections gets `404`.
+
+- [`GET /v2/connections/household`](/api-docs/connections/connections/read-a-users-household) reads it.
+- [`PATCH /v2/connections/household`](/api-docs/connections/connections/describe-a-users-household) updates its `location` and `owner`. Only the fields you send change, and a field sent as `null` is cleared.

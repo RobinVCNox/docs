@@ -1,0 +1,37 @@
+---
+title: 'Connections'
+description: "How your users' accounts at OEMs and utilities get connected to NOX Energy."
+---
+
+Before NOX Energy can read or steer a user's assets, it needs access to the account where those assets live. A **connection** is that access: it links one of your users to one account at a provider, and lists the assets NOX Energy reaches through it.
+
+## Consumers and providers
+
+Every connection has two sides.
+
+- **Consumer**: you, the party calling the NOX Energy API. Energy suppliers, OEMs and EMS platforms are all consumers. You identify the user with your own `user_id`. NOX Energy never asks you to store an ID of ours.
+- **Provider**: the party where the user's account lives, and that NOX Energy gets access to.
+  - **OEMs**: heat pump, PV inverter and battery manufacturers, e.g. `daikin`, `sma`. See [OEM connections](/guides/oem-connections).
+  - **Utilities**: the company that holds the user's energy contract, e.g. `eneco`. See [Utility connections](/guides/utility-connections).
+
+A single company can be both. An OEM is a consumer when it connects its users to a utility or to another OEM, and a provider when other consumers connect to its users' accounts.
+
+## Two ways to connect
+
+| | [Link flow](/guides/link-flow) | [Direct connect](/guides/direct-connect) |
+|---|---|---|
+| **Use when** | The user's account is at another party | The user's account is at your own platform |
+| **Who can use it** | Every consumer | OEMs connecting their own users |
+| **Providers** | OEMs and utilities | You |
+| **User involvement** | The user logs in at the provider | None |
+| **Endpoint** | [`POST /v2/connections/link`](/api-docs/connections/connections/create-a-link-session) | [`POST /v2/connections`](/api-docs/connections/connections/connect-a-user-you-already-identify) |
+
+Both result in the same kind of connection, which you [manage](/guides/managing-connections) with the same endpoints. You can use both at once, for example as an OEM connecting your own users directly and sending them through the link flow to connect their utility.
+
+## API access
+
+The Connections API lives at `https://api.nox.energy/v2/connections` and is authenticated with an API key in the `x-api-key` header. See the [Authentication guide](/api-docs/authentication) to get one.
+
+<Note>
+Connections are only available in production. The sandbox answers `501`.
+</Note>

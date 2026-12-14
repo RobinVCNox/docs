@@ -26,6 +26,7 @@
         "tags": ["Partner"],
         "summary": "Create partner link session",
         "description": "Create a new link session to connect a user of a partner, with the intent to authenticate with the asset manufacturer. The returned `link_url` should be used to redirect the end-user to the NOX Authenticator UI.",
+        "deprecated": true,
         "operationId": "createPartnerLinkSession",
         "security": [
           {
