@@ -3,6 +3,24 @@ title: 'Product updates'
 description: 'Updates and Changes'
 ---
 
+<Update label="December 2026">
+  ## Connections API replaces auth.nox.energy
+
+  * The [Connections API](/guides/connections) at `https://api.nox.energy/v2/connections` is now the way to connect users. It works the same for energy suppliers, OEMs and EMS platforms, and for OEM and utility providers. It is no longer in preview.
+  * The guides are reorganised around it: [Link flow](/guides/link-flow), [Direct connect](/guides/direct-connect), [Managing connections](/guides/managing-connections), [OEM connections](/guides/oem-connections) and [Utility connections](/guides/utility-connections).
+  * The `auth.nox.energy` endpoints are deprecated and no longer listed in the API reference; the links in the table below still lead to their docs. They keep working: calls are passed on to the Connections service, with the same requests and responses.
+  * `nox_user_id` in `auth.nox.energy` responses and redirect payloads now holds your own `user_id`, not a NOX ID.
+
+  | `auth.nox.energy` | Connections API |
+  |---|---|
+  | [`POST /v2/supplier/link-sessions`](/api-docs/supplier-integration/supplier/create-supplier-link-session) | [`POST /v2/connections/link`](/guides/link-flow) |
+  | [`POST /v2/partner/link-sessions`](/api-docs/partner-integration/partner/create-partner-link-session) | [`POST /v2/connections/link`](/guides/link-flow) |
+  | [`POST /v2/manufacturer/link-sessions`](/api-docs/manufacturer-integration/manufacturer/create-manufacturer-link-session) | [`POST /v2/connections/link`](/guides/link-flow) |
+  | [`POST /v2/manufacturer/device-connections`](/api-docs/manufacturer-integration/manufacturer/create-manufacturer-device-connection) | [`POST /v2/connections`](/guides/direct-connect) |
+
+  In the Connections API, `asset_type` (`hp`, `pv`) and `brand` become `connection_type` (`oem.hp`, `oem.pv`, …) and `provider`.
+</Update>
+
 <Update label="November 2026">
   ## Steering method: `space_cooling` and a clearer guide
 
