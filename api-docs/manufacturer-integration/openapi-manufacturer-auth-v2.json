@@ -26,6 +26,7 @@
         "tags": ["Manufacturer"],
         "summary": "Create manufacturer link session",
         "description": "Create a new link session to connect a user of a manufacturer, with the intend to authenticate with the energy supplier. The returned `link_url` should be used to redirect the end-user to the NOX Authenticator UI.",
+        "deprecated": true,
         "operationId": "createManufacturerLinkSession",
         "security": [
           {
@@ -87,6 +88,7 @@
         "tags": ["Manufacturer"],
         "summary": "Create manufacturer device connection",
         "description": "Connect a user and his device(s) by a manufacturer.",
+        "deprecated": true,
         "operationId": "createManufacturerDeviceConnection",
         "security": [
           {

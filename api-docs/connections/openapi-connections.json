@@ -315,7 +315,7 @@
           "Connections"
         ],
         "summary": "Read a user's household",
-        "description": "Get the household the user's connections belong to. It exists once the user has connected\nsomething, so a user without connections gets `404`.",
+        "description": "**Beta**: this endpoint may still change.\n\nGet the household the user's connections belong to. It exists once the user has connected\nsomething, so a user without connections gets `404`.",
         "operationId": "get_connections_household_v2_connections_household_get",
         "parameters": [
           {
@@ -388,7 +388,7 @@
           "Connections"
         ],
         "summary": "Describe a user's household",
-        "description": "Update the household the user's connections belong to. Only the fields you send change, and a\nfield sent as `null` is cleared. A user without connections gets `404`.",
+        "description": "**Beta**: this endpoint may still change.\n\nUpdate the household the user's connections belong to. Only the fields you send change, and a\nfield sent as `null` is cleared. A user without connections gets `404`.",
         "operationId": "patch_connections_household_v2_connections_household_patch",
         "parameters": [
           {
@@ -1268,7 +1268,7 @@
           "asset_type": {
             "type": "string",
             "title": "Asset Type",
-            "description": "The type of the asset: `pv`, `bat` or `hp`."
+            "description": "The type of the asset: `pv`, `bat`, `hp` or `grid`."
           },
           "external_id": {
             "anyOf": [
@@ -1281,6 +1281,10 @@
             ],
             "title": "External Id",
             "description": "The ID of the asset at the provider."
+          },
+          "asset_group": {
+            "$ref": "#/components/schemas/ConnectionAssetGroup",
+            "description": "The site the asset belongs to."
           }
         },
         "type": "object",
@@ -5977,6 +5981,32 @@
         },
         "type": "object",
         "title": "OptimizationSettings"
+      },
+      "ConnectionAssetGroup": {
+        "properties": {
+          "asset_group_id": {
+            "type": "string",
+            "title": "Asset Group Id",
+            "description": "The NOX ID of the site."
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id",
+            "description": "The ID of the site at the provider. `null` when the provider has none."
+          }
+        },
+        "type": "object",
+        "required": [
+          "asset_group_id"
+        ],
+        "title": "ConnectionAssetGroup"
       }
     },
     "securitySchemes": {

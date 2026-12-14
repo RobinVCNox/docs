@@ -26,6 +26,7 @@
         "tags": ["Supplier"],
         "summary": "Create supplier link session",
         "description": "Create a new link session to connect a user of an energy supplier, with the intend to authenticate with the device manufacturer. The returned `link_url` should be used to redirect the end-user to the NOX Authenticator UI.",
+        "deprecated": true,
         "operationId": "createSupplierLinkSession",
         "security": [
           {
