@@ -1,0 +1,62 @@
+---
+title: 'Direct connect'
+description: "Connect a user's account at your own platform to NOX Energy, without sending them through a connect flow."
+---
+
+Use direct connect when you are the provider: you are the OEM of the user's assets, or you already run the login for them. You know who the user is, so there is no need to send them through the [link flow](/guides/link-flow). You tell NOX Energy the user's identifier at your platform, and NOX Energy connects to their assets with it.
+
+<Note>
+Direct connect is only for OEMs connecting their own users. Other API keys get `403`. To connect a user's account at another OEM or at a utility, use the [link flow](/guides/link-flow).
+</Note>
+
+## Connect a user
+
+[`POST /v2/connections`](/api-docs/connections/connections/connect-a-user-you-already-identify)
+
+```bash
+curl --request POST \
+  --url https://api.nox.energy/v2/connections \
+  --header 'Content-Type: application/json' \
+  --header 'x-api-key: api_key_123' \
+  --data '{
+  "user_id": "your_user_id_123",
+  "identifier": "serial_ABC123"
+}'
+```
+
+| Field | Required | Description |
+|---|---|---|
+| `user_id` | yes | Your own ID of the user. |
+| `identifier` | no | The identifier of the user's assets at your platform, e.g. a serial number. Defaults to `user_id`. |
+
+<Warning>
+Make sure the `identifier` you send, or your `user_id` when you omit it, is enough for NOX Energy to call your API and get this user's data. NOX Energy uses nothing else to reach the user's assets at your platform.
+</Warning>
+
+The response is the new connection, with your platform as its `provider`:
+
+```json
+{
+  "connection_id": "conn_123",
+  "user_id": "your_user_id_123",
+  "provider": "your-brand",
+  "credential_type": "manufacturer_identifier",
+  "assets": [
+    {
+      "asset_id": "asset_456",
+      "asset_type": "hp",
+      "external_id": "serial_ABC123",
+      "asset_group": { "asset_group_id": "group_1", "external_id": null }
+    }
+  ],
+  "status": "connected",
+  "status_reason": null,
+  "connected_at": "2026-12-14T09:30:00Z"
+}
+```
+
+From here, the connection is managed like any other. See [Managing connections](/guides/managing-connections).
+
+<Note>
+NOX Energy reaches the user's assets through the integration with your platform. Contact your NOX Energy integration contact to set this up before you connect your first user.
+</Note>

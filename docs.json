@@ -11,15 +11,31 @@
   "redirects": [
     {
       "source": "/guides/energy-supplier-integration",
-      "destination": "/guides/new-asset-integration"
+      "destination": "/guides/link-flow"
     },
     {
       "source": "/guides/manufacturer-integration",
-      "destination": "/guides/new-asset-integration"
+      "destination": "/guides/link-flow"
     },
     {
       "source": "/guides/hp-api-guide",
       "destination": "/guides/hp-api-guide/overview"
+    },
+    {
+      "source": "/guides/integration-overview",
+      "destination": "/guides/connections"
+    },
+    {
+      "source": "/guides/new-asset-integration",
+      "destination": "/guides/link-flow"
+    },
+    {
+      "source": "/guides/bring-your-own-connection",
+      "destination": "/guides/direct-connect"
+    },
+    {
+      "source": "/guides/oem-to-supplier-beta",
+      "destination": "/guides/utility-connections"
     }
   ],
   "navigation": {
@@ -35,12 +51,19 @@
             ]
           },
           {
-            "group": "Integration",
+            "group": "Connections",
             "pages": [
-              "guides/integration-overview",
-              "guides/bring-your-own-connection",
-              "guides/utility-connections",
-              "guides/new-asset-integration"
+              "guides/connections",
+              "guides/link-flow",
+              "guides/direct-connect",
+              "guides/managing-connections",
+              {
+                "group": "Provider types",
+                "pages": [
+                  "guides/oem-connections",
+                  "guides/utility-connections"
+                ]
+              }
             ]
           },
           {
@@ -77,7 +100,32 @@
             "group": "Connecting Users and Devices",
             "pages": [
               {
-                "group": "By supplier (deprecating)",
+                "group": "Connections",
+                "openapi": {
+                  "source": "api-docs/connections/openapi-connections.json",
+                  "directory": "api-docs/connections"
+                },
+                "pages": [
+                  "POST /v2/connections/link",
+                  "POST /v2/connections",
+                  "GET /v2/connections",
+                  "DELETE /v2/connections/{provider}",
+                  "DELETE /v2/connections",
+                  {
+                    "group": "Household (beta)",
+                    "openapi": {
+                      "source": "api-docs/connections/openapi-connections.json",
+                      "directory": "api-docs/connections"
+                    },
+                    "pages": [
+                      "GET /v2/connections/household",
+                      "PATCH /v2/connections/household"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "By supplier (deprecated)",
                 "openapi": {
                   "source": "api-docs/supplier-integration/openapi-supplier-auth-v2.json",
                   "directory": "api-docs/supplier-integration"
@@ -94,10 +142,11 @@
                       "POST /users/{userId}/link"
                     ]
                   }
-                ]
+                ],
+                "hidden": true
               },
               {
-                "group": "By manufacturer (deprecating)",
+                "group": "By manufacturer (deprecated)",
                 "openapi": {
                   "source": "api-docs/manufacturer-integration/openapi-manufacturer-auth-v2.json",
                   "directory": "api-docs/manufacturer-integration"
@@ -116,33 +165,19 @@
                       "POST /manufacturers/suppliers"
                     ]
                   }
-                ]
+                ],
+                "hidden": true
               },
               {
-                "group": "By partner (deprecating)",
+                "group": "By partner (deprecated)",
                 "openapi": {
                   "source": "api-docs/partner-integration/openapi-partner-auth.json",
                   "directory": "api-docs/partner-integration"
                 },
                 "pages": [
                   "POST /partner/link-sessions"
-                ]
-              },
-              {
-                "group": "Connections (preview)",
-                "openapi": {
-                  "source": "api-docs/connections/openapi-connections.json",
-                  "directory": "api-docs/connections"
-                },
-                "pages": [
-                  "POST /v2/connections/link",
-                  "POST /v2/connections",
-                  "GET /v2/connections",
-                  "DELETE /v2/connections/{provider}",
-                  "DELETE /v2/connections",
-                  "GET /v2/connections/household",
-                  "PATCH /v2/connections/household"
-                ]
+                ],
+                "hidden": true
               }
             ]
           },

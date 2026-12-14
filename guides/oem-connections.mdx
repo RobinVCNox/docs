@@ -1,0 +1,53 @@
+---
+title: 'OEM connections'
+description: "Connect a user's heat pump, PV inverter or battery account at its manufacturer."
+---
+
+An OEM connection gives NOX Energy access to the user's assets at their manufacturer: a heat pump, PV inverter or battery. Once connected, the assets show up in the [Heat Pump](/guides/hp-api-guide/overview), [PV](/guides/pv-api-guide) and [Battery](/guides/battery-api-guide) APIs.
+
+Connect a user's account at another OEM with the [link flow](/guides/link-flow). If you are the OEM yourself, use [direct connect](/guides/direct-connect).
+
+## Choosing the provider
+
+Pass a `connection_type` to let the user pick their brand, or a `provider` to send them straight to one.
+
+| `connection_type` | The user picks from |
+|---|---|
+| `oem` | All supported manufacturers |
+| `oem.hp` | Heat pump manufacturers, e.g. `daikin`, `vaillant`, `nibe` |
+| `oem.pv` | PV inverter manufacturers, e.g. `sma`, `solis`, `huawei` |
+| `oem.bat` | Battery manufacturers |
+
+See the [Supported Assets Overview](/supported-assets/supported-assets-overview) for every brand per asset type.
+
+```bash
+curl --request POST \
+  --url https://api.nox.energy/v2/connections/link \
+  --header 'Content-Type: application/json' \
+  --header 'x-api-key: api_key_123' \
+  --data '{
+  "user_id": "your_user_id_123",
+  "provider": "daikin",
+  "redirect_url": "https://your-app.com/connect/done"
+}'
+```
+
+## What the user sees
+
+The user picks their brand, unless you passed a `provider`. They then continue to the manufacturer and log in to grant NOX Energy access to their assets. Some brands, like Bosch, first show extra instructions or ask for details such as the country of the installation. Depending on the brand, the user also accepts the manufacturer's terms during this step.
+
+<div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+  <img src="/guides/images/connect_oem_brand_picker.png" alt="With connection_type: 'oem.hp', the user picks their heat pump brand." title="With connection_type: 'oem.hp', the user picks their heat pump brand." style={{ width: "180px" }} />
+  <img src="/guides/images/connect_oem_daikin.png" alt="Daikin: the user continues to Onecta to grant access." title="Daikin: the user continues to Onecta to grant access." style={{ width: "180px" }} />
+  <img src="/guides/images/connect_oem_bosch.png" alt="Bosch: the user first reads how SingleKey ID works and selects the country of their installation." title="Bosch: the user first reads how SingleKey ID works and selects the country of their installation." style={{ width: "180px" }} />
+</div>
+
+They then land back on your `redirect_url`. See [Handling the redirect](/guides/link-flow#handling-the-redirect).
+
+## Data availability after connecting
+
+<Warning>
+Completing the connect flow does not guarantee that device data is immediately available. The connection may still need to finalize on the manufacturer's side before NOX Energy gets the access rights required to export device data.
+</Warning>
+
+Until then the connection's `status` is `pending` and the [/devices](/api-docs/hp/asset-info/get-devices) endpoint may return an empty result. Show the user a pending state, and follow the connection with [`GET /v2/connections`](/guides/managing-connections#list-a-users-connections) until its `status` is `connected`.

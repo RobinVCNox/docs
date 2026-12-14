@@ -1,0 +1,99 @@
+---
+title: 'Link flow'
+description: 'Let a user connect their account at an OEM or utility through the NOX Energy connect flow.'
+---
+
+Use the link flow when the user's account lives at another party: an OEM whose app they use, or the utility that holds their energy contract. NOX Energy hosts the connect flow; the user picks their provider, grants access, and returns to your app.
+
+Every consumer can use the link flow. See [Connections](/guides/connections) for when to use [direct connect](/guides/direct-connect) instead.
+
+## Flow
+
+1. **Create a link session** with your own `user_id` and a `redirect_url`.
+2. **Send the user to the `link_url`** you get back. The link is single-use and expires after 60 minutes.
+3. **The user logs in at the provider** and grants NOX Energy access. See [OEM connections](/guides/oem-connections) and [Utility connections](/guides/utility-connections) for what the user sees.
+4. **The user lands back on your `redirect_url`** with the outcome.
+
+## Create a link session
+
+[`POST /v2/connections/link`](/api-docs/connections/connections/create-a-link-session)
+
+```bash
+curl --request POST \
+  --url https://api.nox.energy/v2/connections/link \
+  --header 'Content-Type: application/json' \
+  --header 'x-api-key: api_key_123' \
+  --data '{
+  "user_id": "your_user_id_123",
+  "connection_type": "oem.hp",
+  "redirect_url": "https://your-app.com/connect/done",
+  "language": "en"
+}'
+```
+
+| Field | Required | Description |
+|---|---|---|
+| `user_id` | yes | Your own ID of the user. |
+| `redirect_url` | yes | The `https` URL the user returns to when the flow ends. Query parameters you include are kept. |
+| `connection_type` | one of both | The kind of provider the user picks from: `oem`, `oem.hp`, `oem.pv`, `oem.bat` or `utility`. |
+| `provider` | one of both | Send the user straight to one provider, e.g. `daikin` or `eneco`, skipping the picker. Useful when you have your own provider selector. |
+| `language` | no | `nl` (default), `en`, `fr` or `es`. |
+| `color_scheme` | no | `light` (default) or `dark`, so the connect flow matches your app's theme. |
+
+Send `connection_type`, `provider`, or both.
+
+```json
+{
+  "link_token": "lt_abc123",
+  "link_url": "https://ui.connect.nox.energy/..."
+}
+```
+
+The same screen with `color_scheme: "light"` (default) and `"dark"`:
+
+<div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+  <img src="/guides/images/connect_oem_huawei_light.png" alt="The connect flow with color_scheme: light (default)." title="The connect flow with color_scheme: light (default)." style={{ width: "240px" }} />
+  <img src="/guides/images/connect_oem_huawei_dark.png" alt="The connect flow with color_scheme: dark." title="The connect flow with color_scheme: dark." style={{ width: "240px" }} />
+</div>
+
+## Handling the redirect
+
+The user is sent back to your `redirect_url` with a `success` query parameter:
+
+- `?success=false`: the user cancelled or the connection failed. Offer to start a new link session.
+- `?success=true&data=...`: `data` is a base64url-encoded JSON object (without padding).
+
+```
+https://your-app.com/connect/done?success=true&data=eyJjb25uZWN0aW9uX2lkIjoiY29ubl8xMjMiLC4uLn0
+https://your-app.com/connect/done?success=false
+```
+
+<Warning>
+The `data` parameter is not signed, so do not rely on it to finalise the integration. Use it only for immediate feedback in your frontend, e.g. showing which assets were connected. To get your users' devices, always call [`GET /v1/devices`](/api-docs/hp/asset-info/get-devices) with the `user_id` filter.
+</Warning>
+
+The decoded `data` is a **connection**:
+
+```json
+{
+  "connection_id": "conn_123",
+  "consumer_user_id": "your_user_id_123",
+  "provider": "daikin",
+  "credential_type": "oauth",
+  "assets": [
+    {
+      "asset_id": "asset_456",
+      "asset_type": "hp",
+      "external_id": "daikin_device_789",
+      "asset_group": { "asset_group_id": "group_1", "external_id": null }
+    }
+  ],
+  "status": "connected",
+  "status_reason": null,
+  "connected_at": "2026-12-14T09:30:00Z"
+}
+```
+
+`consumer_user_id` is the `user_id` you sent when creating the link session. See [Managing connections](/guides/managing-connections#connection-status) for what each `status` means.
+
+When the user went to sign up with a utility instead, `data` is a **lead**, recognisable by its `lead_id`. See [Utility connections](/guides/utility-connections#leads).
