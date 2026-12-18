@@ -37,7 +37,7 @@ curl --request POST \
 | `redirect_url` | yes | The `https` URL the user returns to when the flow ends. Query parameters you include are kept. |
 | `connection_type` | one of both | The kind of provider the user picks from: `oem`, `oem.hp`, `oem.pv`, `oem.bat` or `utility`. |
 | `provider` | one of both | Send the user straight to one provider, e.g. `daikin` or `eneco`, skipping the picker. Useful when you have your own provider selector. |
-| `language` | no | `nl` (default), `en`, `fr` or `es`. |
+| `language` | no | `nl` (default), `en`, `fr`, `es`, `de`, `it`, `pl`, `sv`, `fi` or `da`. |
 | `color_scheme` | no | `light` (default) or `dark`, so the connect flow matches your app's theme. |
 
 Send `connection_type`, `provider`, or both.
