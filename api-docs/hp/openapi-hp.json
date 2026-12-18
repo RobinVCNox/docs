@@ -6537,7 +6537,7 @@
               }
             ],
             "title": "Language",
-            "description": "The language of the connect flow: `nl`, `en`, `fr` or `es`. Defaults to `nl`."
+            "description": "The language of the connect flow: `nl`, `en`, `fr`, `es`, `de`, `it`, `pl`, `sv`, `fi` or `da`. Defaults to `nl`."
           },
           "color_scheme": {
             "anyOf": [
